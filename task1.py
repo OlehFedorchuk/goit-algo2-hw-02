@@ -1,19 +1,31 @@
-def f(array, index=0, current_min=None, current_max=None):
-    if index == 0:
-        current_min = array[0]
-        current_max = array[0]
+def find_min_max(array):
+    if len(array) == 0:
+        raise ValueError("Масив не може бути порожнім")
 
-    if index == len(array):
-        return current_min, current_max
+    def divide_and_conquer(left, right):
+        if left == right:
+            return array[left], array[left]
+        
+        if right == left + 1:
+            if array[left] < array[right]:
+                return array[left], array[right]
+            else:
+                return array[right], array[left]
 
-    if array[index] < current_min:
-        current_min = array[index]
+        middle = (left + right) // 2
 
-    if array[index] > current_max:
-        current_max = array[index]
+        left_min, left_max = divide_and_conquer(left, middle)
 
-    return f(array, index + 1, current_min, current_max)
+        right_min, right_max = divide_and_conquer(middle + 1, right)
 
-exampleArray = [8, 4, 3, 13, 1, 9, 2, -9, 0, 7, -6]
+        total_min = min(left_min, right_min)
+        total_max = max(left_max, right_max)
 
-print(f(exampleArray))
+        return total_min, total_max
+
+    return divide_and_conquer(0, len(array) - 1)
+
+
+exampleArray = [4, 3, 1, -9, 2, 7, 0] 
+
+print(find_min_max(exampleArray))
